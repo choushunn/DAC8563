@@ -1,31 +1,34 @@
 /* USER CODE BEGIN Header */
 /**
- ******************************************************************************
- * @file           : main.c
- * @brief          : Main program body
- ******************************************************************************
- * @attention
- *
- * Copyright (c) 2025 STMicroelectronics.
- * All rights reserved.
- *
- * This software is licensed under terms that can be found in the LICENSE file
- * in the root directory of this software component.
- * If no LICENSE file comes with this software, it is provided AS-IS.
- *
- ******************************************************************************
- */
+  ******************************************************************************
+  * @file           : main.c
+  * @brief          : Main program body
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2025 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "spi.h"
+#include "tim.h"
 #include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "../../User/cc_DAC8563.h"
-#include "../../User/cc_delay.h"
+#include "../../User/cc_galvo.h"
+#include "../../User/cc_uart_cmd.h"
+#include "../../User/cc_commands.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -95,13 +98,20 @@ int main(void)
   MX_GPIO_Init();
   MX_SPI1_Init();
   MX_USART1_UART_Init();
+  MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-    DAC8563_Init(&dacConfig, &hspi1, GPIOC, SPI1_CS_Pin, 10);
-    // 定义电压范围和步长
-    float voltageMin = -10.0f;
-    float voltageMax = 10.0f;
-    float voltageStep = 0.5f;
-    DAC8563_DisableChannel(&dacConfig,2);
+    DAC8563_Status ret = DAC8563_Init(&dacConfig, &hspi1, SPI1_CS_SYN_GPIO_Port, SPI1_CS_SYN_Pin, 10);
+    if (ret == DAC8563_OK) {
+        DAC8563_DisableChannel(&dacConfig, DAC_CHANNEL_B);
+    }
+
+    Galvo_Init(&dacConfig);
+    UART_Cmd_Init(&huart1);
+    UART_Cmd_Register(cmd_table, cmd_table_count);
+    CMD_PrintBanner();
+
+    Galvo_GenerateRamp(-10.0f, 10.0f, 0.5f);
+    Galvo_Start();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -110,14 +120,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-        // 振镜扫描
-		DAC8563_GenerateVoltageSweep(&dacConfig, 1, 2, voltageMin, voltageMax,
-				voltageStep, 10);
-//        DAC8563_SineWave(&dacConfig, 1, 1000, 10, 100);
-//        DAC8563_TriangleWave(&dacConfig, 1, 1000, 10,50, 0.5);
-//        DAC8563_SawtoothWave(&dacConfig, 1, 1000, 10, 50);
-//        DAC8563_NegativeSawtoothWave(&dacConfig, 1, 1000, 10, 50);
-//		DAC8563_SetChannelVoltage(&dacConfig, 1, 5);
+        UART_Cmd_Process();
+        HAL_GPIO_TogglePin(LD_GPIO_Port, LD_Pin);
+        HAL_Delay(500);
     }
   /* USER CODE END 3 */
 }
