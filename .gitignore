@@ -1,25 +1,8 @@
 # ============================================
-# STM32CubeIDE 构建输出
+# 构建输出
 # ============================================
 Debug/
 Release/
-
-# ============================================
-# Keil MDK-ARM 构建输出
-# ============================================
-MDK-ARM/Listings/
-MDK-ARM/Objects/
-MDK-ARM/DebugConfig/
-MDK-ARM/RTE/
-MDK-ARM/*.dep
-MDK-ARM/*.uvoptx
-MDK-ARM/*.uvguix
-MDK-ARM/*.uvguix.*
-MDK-ARM/F767IGT6-DAC8563/*.lnp
-
-# ============================================
-# 通用编译产物
-# ============================================
 *.o
 *.d
 *.hex
@@ -37,13 +20,36 @@ MDK-ARM/F767IGT6-DAC8563/*.lnp
 *.bak
 
 # ============================================
-# IDE/编辑器配置文件
+# Keil MDK-ARM 临时文件
+# ============================================
+MDK-ARM/Listings/
+MDK-ARM/Objects/
+MDK-ARM/DebugConfig/
+MDK-ARM/RTE/
+MDK-ARM/*.dep
+MDK-ARM/*.uvoptx
+MDK-ARM/*.uvguix
+MDK-ARM/*.uvguix.*
+MDK-ARM/F767IGT6-DAC8563/*.lnp
+MDK-ARM/F767IGT6-DAC8563/*.dep
+
+# ============================================
+# CubeMX 生成的 HAL 驱动和链接脚本 (.ioc 为唯一源)
+# ============================================
+Drivers/
+STM32F767IGTX_FLASH.ld
+STM32F767IGTX_RAM.ld
+
+# ============================================
+# IDE/编辑器配置
 # ============================================
 .settings/
 .project
 .cproject
 *.launch
 .mxproject
+
+
 
 # ============================================
 # 系统文件
@@ -53,15 +59,3 @@ Thumbs.db
 *.swp
 *.swo
 *~
-
-# ============================================
-# Docs/ 下旧参考设计的构建产物
-# ============================================
-Docs/**/OBJ/
-Docs/**/Listings/
-Docs/**/DebugConfig/
-Docs/**/*.bak
-Docs/**/*.sct
-Docs/**/*.lnp
-Docs/**/*.dep
-Docs/**/*.uvguix*
