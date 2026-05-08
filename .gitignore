@@ -9,9 +9,13 @@ Release/
 # ============================================
 MDK-ARM/Listings/
 MDK-ARM/Objects/
+MDK-ARM/DebugConfig/
+MDK-ARM/RTE/
 MDK-ARM/*.dep
 MDK-ARM/*.uvoptx
+MDK-ARM/*.uvguix
 MDK-ARM/*.uvguix.*
+MDK-ARM/F767IGT6-DAC8563/*.lnp
 
 # ============================================
 # 通用编译产物
@@ -49,3 +53,15 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# ============================================
+# Docs/ 下旧参考设计的构建产物
+# ============================================
+Docs/**/OBJ/
+Docs/**/Listings/
+Docs/**/DebugConfig/
+Docs/**/*.bak
+Docs/**/*.sct
+Docs/**/*.lnp
+Docs/**/*.dep
+Docs/**/*.uvguix*
